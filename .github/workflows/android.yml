@@ -1,0 +1,33 @@
+name: Android
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['lib/**', 'android/**', 'pubspec.yaml', 'test/**', '.github/workflows/android.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.3'
+      - run: flutter pub get
+      - run: dart test/check.dart
+      - run: dart test/legacy_check.dart
+      - run: flutter build apk --release --target-platform android-arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: QingZhang-arm64-ci
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

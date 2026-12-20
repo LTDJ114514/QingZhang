@@ -1,0 +1,3 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/panel" android:background="@drawable/panel" android:padding="14dp" android:orientation="vertical" android:gravity="center_vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+<TextView android:id="@+id/caption" android:text="轻账 · 待收回" android:textSize="14sp" android:textColor="#00382C" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+<TextView android:id="@+id/amount" android:text="••••" android:textSize="22sp" android:textStyle="bold" android:textColor="#00382C" android:layout_width="match_parent" android:layout_height="wrap_content"/></LinearLayout>
